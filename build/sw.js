@@ -16,7 +16,7 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-/** Stores what the page loaded before this worker took over. */
+/** Stores what the page loaded without this worker. */
 self.addEventListener('message', (event) => {
   const files = event.data
     .map((url) => new URL(url))

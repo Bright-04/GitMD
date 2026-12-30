@@ -97,3 +97,9 @@ for (const width of [320, 375, 768, 1024]) {
       await expect(app.button(name)).toBeInViewport({ ratio: 1 });
   });
 }
+
+test('answers a missing file with an error, never with the start page', async ({ request }) => {
+  for (const path of ['/assets/missing.js', '/missing']) {
+    expect((await request.get(path)).status()).toBe(404);
+  }
+});

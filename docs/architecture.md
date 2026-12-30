@@ -39,4 +39,4 @@ graph TD
 
 Each pull request runs lint, types, unit tests, a build, and browser tests in Chromium and Firefox. On `main`, the same checks run again, then the site is uploaded to Cloudflare Pages, and the last step confirms that the live page serves the new version.
 
-The service worker stores the app after the first visit. The page itself is always requested from the network first, so a release shows up at once. File names in `/assets` contain a hash of their content and are kept.
+The service worker stores the app after the first visit. The page itself is always requested from the network first, so a release shows up at once. File names in `/assets` contain a hash of their content, so stored copies never go stale. A missing file gets a real 404 page. Without one, Cloudflare Pages would answer with the start page, and a browser could keep that in place of a script.
