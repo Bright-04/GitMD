@@ -65,7 +65,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: production
-      url: https://gitmd.pages.dev
+      url: https://gitmd-app.pages.dev
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -96,7 +96,7 @@ jobs:
         run: |
           script=$(grep -o '/assets/index-[^"]*\.js' dist/index.html)
           for attempt in {1..10}; do
-            if curl --fail --silent https://gitmd.pages.dev | grep --quiet --fixed-strings "$script"; then exit 0; fi
+            if curl --fail --silent https://gitmd-app.pages.dev | grep --quiet --fixed-strings "$script"; then exit 0; fi
             sleep 5
           done
           echo "::error::The live site does not serve this version."

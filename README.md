@@ -9,7 +9,7 @@
 A Markdown editor in the browser whose preview is tested against GitHub's own renderer.<br>
 No account, no server, and it keeps working offline.
 
-[![Open GitMD](https://img.shields.io/badge/Open_the_app-gitmd.pages.dev-15803d?style=for-the-badge)](https://gitmd.pages.dev)
+[![Open GitMD](https://img.shields.io/badge/Open_the_app-gitmd--app.pages.dev-15803d?style=for-the-badge)](https://gitmd-app.pages.dev)
 
 [![CI](https://github.com/Bright-04/GitMD/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Bright-04/GitMD/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-15803d)](LICENSE)
