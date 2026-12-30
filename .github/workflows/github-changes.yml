@@ -1,0 +1,27 @@
+# Asks GitHub every week to render the samples again. A failure means GitHub changed its output.
+name: Compare with GitHub
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    name: Compare with GitHub today
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run fixtures
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: npm test
