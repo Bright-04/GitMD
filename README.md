@@ -1,65 +1,117 @@
+<div align="center">
+
+<img src="docs/images/logo.svg" width="80" alt="">
+
 # GitMD
 
-GitMD is a lightweight, browser-based Markdown previewer with GitHub-style rendering.
+**See your Markdown the way GitHub will show it, before you push.**
 
-Demo: https://bright-04.github.io/GitMD/
+A Markdown editor in the browser whose preview is tested against GitHub's own renderer.<br>
+No account, no server, and it keeps working offline.
 
-## Why GitMD
+[![Open GitMD](https://img.shields.io/badge/Open_the_app-gitmd.pages.dev-15803d?style=for-the-badge)](https://gitmd.pages.dev)
 
--   Fast, privacy-friendly: everything renders locally in your browser.
--   GitHub-flavored rendering: GFM features (tables, task lists, fenced code) are supported.
--   Small and framework-free: simple vanilla JS + well-known libraries (marked, DOMPurify, highlight.js).
+[![CI](https://github.com/Bright-04/GitMD/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Bright-04/GitMD/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-15803d)](LICENSE)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646cff?logo=vite&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-2ead33)
+![Cloudflare Pages](https://img.shields.io/badge/Cloudflare_Pages-f38020?logo=cloudflare&logoColor=white)
+
+<img src="docs/images/hero.png" width="860" alt="GitMD on a laptop with editor and preview side by side, and on a phone showing the preview in the dark theme">
+
+</div>
+
+## Overview
+
+Most Markdown previews are close to GitHub, but not the same. Line breaks appear where GitHub joins the lines, `> [!NOTE]` stays a plain quote, and a price like $5 turns into a formula. The difference shows up after the push.
+
+GitMD treats "looks the same on GitHub" as something to test. GitHub's Markdown API renders a set of samples, the results are stored in this repository, and every change has to match them.
 
 ## Features
 
--   Live split-screen editor: left pane for Markdown, right pane for rendered preview.
--   Drag-and-drop or file upload for `.md` files.
--   Syntax highlighting for code blocks (highlight.js).
--   Toolbar: load sample, clear, download MD, export HTML, copy rendered HTML, copy Markdown, toggle word wrap, dark/light theme.
--   Saves last draft to `localStorage` and restores it automatically.
--   Sanitizes rendered HTML with DOMPurify for safety.
+| | |
+|---|---|
+| **GitHub's Markdown** | Alerts, task lists, footnotes, tables, emoji names, math and Mermaid diagrams |
+| **README or comment** | GitHub treats line breaks differently in each, and one switch shows both |
+| **GitHub's colours** | Code is highlighted with the grammars GitHub uses, in light and dark |
+| **Safe drafts** | Text is saved as you type, and opening a file or clearing the page can be undone |
+| **Scrolls together** | Both sides stay on the same part of the document |
+| **Export** | Markdown, a web page in a single file, PDF, or HTML to paste |
+| **Works offline** | One visit is enough. Diagrams need to have been drawn once |
+| **Private** | Nothing is uploaded. Text stays in the browser |
 
-## Files
+<table>
+  <tr>
+    <td><img src="docs/images/comment.png" alt="The same text shown as a GitHub comment, with its line breaks kept"></td>
+    <td><img src="docs/images/dark.png" alt="GitMD in the dark theme"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>As a comment</b><br>Line breaks stay, headings are smaller</td>
+    <td align="center"><b>Dark theme</b><br>Follows the system until you choose</td>
+  </tr>
+</table>
 
--   `index.html` — main page and entrypoint
--   `assets/css/style.css` — source styles
--   `assets/css/style.min.css` — minified styles (generated)
--   `assets/js/app.js` — app logic (source)
--   `assets/js/app.min.js` — minified app (generated)
+## Tested against GitHub
 
-## Usage
-
-1. Open `index.html` locally or visit the demo URL above.
-2. Type Markdown in the left editor — preview updates live.
-3. Use the toolbar to upload a `.md` file, download the current Markdown, export the rendered HTML, toggle wrap, switch theme, or copy HTML/Markdown to clipboard.
-
-## Developer notes
-
--   Build: `npm run build` (uses esbuild to produce minified assets into `assets/js/app.min.js` and `assets/css/style.min.css`).
--   CI: A GitHub Actions workflow builds the site and deploys to `gh-pages` automatically on push to `main`.
--   To re-run the build locally:
-
-```powershell
-npm ci
-npm run build
+```mermaid
+graph LR
+  S[Markdown samples] --> A[GitHub Markdown API] --> R[Recorded HTML]
+  S --> G[GitMD]
+  R --> C{Same for a reader?}
+  G --> C
 ```
 
-## Troubleshooting
+| Check | What it covers |
+|---|---|
+| **Comparison with GitHub** | 13 samples, as comments and as files, down to which characters may stand next to a formula |
+| **Safety** | Scripts, event handlers and unsafe links in a document never run |
+| **Browser tests** | The complete app in Chromium and Firefox, with the security headers of the live site |
+| **Accessibility** | Automated axe checks in both themes, and use by keyboard alone |
+| **Weekly comparison** | GitHub renders the samples again, so a change on its side is noticed |
 
--   404 on Pages: ensure GitHub Pages is configured to serve from the `gh-pages` branch (Settings → Pages). The workflow deploys there automatically.
--   CI auth errors: ensure the workflow has `permissions: contents: write` (already configured).
--   If builds fail due to dependencies, ensure `package-lock.json` is present (committed).
+Every release has to pass the first four.
 
-## Roadmap / Improvements
+GitMD cannot know what depends on a repository: mentions, issue numbers, commit links, and images with a relative path.
 
--   Inline third-party libraries to support fully offline use.
--   Add a small test suite for rendering edge-case Markdown.
--   Add a Page-level share/export flow (download full HTML with inlined CSS).
+## Built with
+
+| Layer | Technology |
+|---|---|
+| Interface | TypeScript without a framework, Vite, CodeMirror 6 |
+| Rendering | markdown-it with rules for GitHub, DOMPurify, starry-night, KaTeX, Mermaid |
+| Quality | Vitest, Playwright, axe, Biome |
+| Delivery | GitHub Actions, Cloudflare Pages |
+
+[Architecture](docs/architecture.md) explains how text becomes a preview and why these parts were chosen.
+
+## Development
+
+Requires Node.js 24.
+
+```bash
+npm ci
+npm run dev
+```
+
+| Command | Purpose |
+|---|---|
+| `npm run lint` | Style and static checks |
+| `npm test` | Unit tests and the comparison with GitHub |
+| `npm run test:e2e` | Browser tests in Chromium and Firefox |
+| `npm run build` | Type check and production build |
+| `npm run fixtures` | Ask GitHub to render the samples again |
+| `npm run capture` | Take the pictures of this page again |
+
+```
+src/markdown/   Markdown to safe HTML, one file per GitHub rule
+src/preview/    code, math, diagrams and updating the page
+src/editor/     the text editor
+src/ui/         theme, menus, divider, scrolling
+test/github/    samples and what GitHub makes of them
+e2e/            browser tests
+```
 
 ## License
 
-See `LICENSE` in this repository.
-
-## Contact / Feedback
-
-Open an issue or a PR on GitHub if you find bugs or want enhancements.
+Released under the [MIT License](LICENSE). Includes [IBM Plex Sans](https://github.com/IBM/plex) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) (OFL-1.1), and icons from [Feather](https://feathericons.com) and [Octicons](https://primer.style/octicons) (MIT).
