@@ -1,0 +1,205 @@
+.button,
+.choice button,
+.switch,
+.menu button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--control-height);
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--fast),
+    color var(--fast);
+}
+
+.button:hover,
+.switch:hover,
+.menu button:hover,
+.menu button:focus-visible,
+.button[aria-expanded="true"] {
+  background: var(--hover);
+}
+
+.button-icon {
+  justify-content: center;
+  width: var(--control-height);
+  padding: 0;
+}
+
+:root[data-theme="dark"] .when-light,
+:root:not([data-theme="dark"]) .when-dark {
+  display: none;
+}
+
+/* One of several */
+.choice {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: calc(var(--radius) + 2px);
+  background: var(--hover);
+}
+
+.choice button {
+  min-height: calc(var(--control-height) - 4px);
+  color: var(--text-muted);
+}
+
+.choice button:hover {
+  color: var(--text);
+}
+
+.choice button[aria-pressed="true"] {
+  color: var(--text);
+  background: var(--raised);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 18%);
+}
+
+:root[data-theme="dark"] .choice button[aria-pressed="true"] {
+  background: #3a465e;
+}
+
+.choice-small button {
+  min-height: calc(var(--control-height) - 8px);
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+/* On or off */
+.switch {
+  gap: 6px;
+  min-height: 24px;
+  padding: 0 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.switch::before {
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  content: "";
+}
+
+.switch[aria-pressed="true"] {
+  color: var(--text);
+}
+
+.switch[aria-pressed="true"]::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.menu {
+  position: fixed;
+  inset: auto;
+  min-width: 240px;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  background: var(--raised);
+  box-shadow: var(--shadow);
+}
+
+.menu button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  min-height: max(36px, var(--control-height));
+}
+
+.menu button:focus-visible {
+  outline-offset: -2px;
+}
+
+.menu kbd {
+  color: var(--text-muted);
+  font: 12px var(--font-mono);
+}
+
+.menu hr {
+  height: 1px;
+  margin: 6px;
+  border: 0;
+  background: var(--line);
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  color: var(--accent);
+  background: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.toast {
+  position: fixed;
+  bottom: 48px;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100vw - 32px);
+  min-height: 44px;
+  padding: 4px 16px;
+  border-radius: 10px;
+  color: var(--background);
+  background: var(--text);
+  box-shadow: var(--shadow);
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition:
+    opacity var(--fast),
+    transform var(--fast),
+    visibility var(--fast);
+}
+
+.toast[data-open] {
+  visibility: visible;
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.toast span {
+  overflow-wrap: anywhere;
+}
+
+.toast button {
+  min-height: 32px;
+  margin-right: -8px;
+  padding: 0 12px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  background: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toast button:focus-visible {
+  outline-color: currentColor;
+}
+
+.drop-hint {
+  position: fixed;
+  inset: 12px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--accent);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--background) 88%, transparent);
+  font-size: 24px;
+  font-weight: 600;
+}

@@ -1,0 +1,35 @@
+/* What github-markdown-css leaves out. The preview and exported pages both use this. */
+.markdown-alert-title .octicon {
+  margin-right: 8px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.diagram {
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.markdown-body [data-math="display"] {
+  display: block;
+  overflow-x: auto;
+}
+
+.markdown-body .render-error {
+  margin: 0;
+  padding: 8px 16px;
+  border-left: 3px solid var(--fgColor-danger);
+  color: var(--fgColor-danger);
+  font-size: 13px;
+}

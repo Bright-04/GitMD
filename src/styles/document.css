@@ -1,0 +1,83 @@
+/* The document as github.com frames it: a README box or a comment. */
+.sheet {
+  max-width: 900px;
+  margin: 0 auto;
+  border: 1px solid var(--borderColor-default);
+  border-radius: 6px;
+  color: var(--fgColor-default);
+  background: var(--bgColor-default);
+}
+
+.sheet-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--borderColor-default);
+  font:
+    600 14px -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Noto Sans",
+    Helvetica,
+    Arial,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.sheet-book {
+  color: var(--fgColor-muted);
+}
+
+.sheet-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--syntax-link));
+}
+
+.sheet[data-context="readme"] .sheet-avatar,
+.sheet[data-context="comment"] .sheet-book {
+  display: none;
+}
+
+.sheet[data-context="comment"] {
+  max-width: 780px;
+}
+
+.sheet[data-context="comment"] .sheet-bar {
+  min-height: 38px;
+  border-radius: 6px 6px 0 0;
+  color: var(--fgColor-muted);
+  background: var(--bgColor-muted);
+  font-weight: 400;
+}
+
+.sheet .markdown-body {
+  padding: 32px;
+  border-radius: 0 0 6px 6px;
+}
+
+/* Comments use smaller text on github.com. */
+.sheet[data-context="comment"] .markdown-body {
+  padding: 16px;
+  font-size: 14px;
+}
+
+.markdown-body:empty {
+  display: none;
+}
+
+.empty {
+  margin: 0;
+  padding: 48px 32px;
+  color: var(--fgColor-muted);
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .sheet .markdown-body {
+    padding: 16px;
+  }
+}

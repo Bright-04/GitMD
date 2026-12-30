@@ -1,1 +1,22 @@
-/.github/prompts
+# Dependencies and build output
+node_modules/
+dist/
+
+# Cloudflare
+.wrangler/
+.dev.vars*
+
+# Playwright
+test-results/
+playwright-report/
+
+# Secrets
+.env
+.env.*
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.github/prompts/
