@@ -16,6 +16,22 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+/** Stores what the page loaded before this worker took over. */
+self.addEventListener('message', (event) => {
+  const files = event.data
+    .map((url) => new URL(url))
+    .filter(
+      ({ origin, pathname }) => origin === location.origin && pathname.startsWith('/assets/'),
+    );
+  event.waitUntil(
+    caches
+      .open(CACHE)
+      .then((cache) =>
+        Promise.allSettled(files.map(async (url) => (await cache.match(url)) ?? cache.add(url))),
+      ),
+  );
+});
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   const { origin, pathname } = new URL(request.url);

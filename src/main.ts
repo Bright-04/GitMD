@@ -4,6 +4,7 @@ import example from './example.md?raw';
 import { exportPage } from './exportPage.ts';
 import { download, FileError, readTextFile } from './files.ts';
 import type { Context } from './markdown/index.ts';
+import { setUpOffline } from './offline.ts';
 import { Preview } from './preview/preview.ts';
 import { recall, remember } from './storage.ts';
 import { setUpChoice, setUpSwitch } from './ui/choice.ts';
@@ -197,6 +198,4 @@ setName(recall('name') ?? DEFAULT_NAME);
 showText(editor.text);
 $('save-state').textContent = SAVED;
 
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  void navigator.serviceWorker.register('/sw.js');
-}
+if (import.meta.env.PROD) setUpOffline();

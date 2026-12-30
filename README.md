@@ -38,7 +38,7 @@ GitMD treats "looks the same on GitHub" as something to test. GitHub's Markdown 
 | **Safe drafts** | Text is saved as you type, and opening a file or clearing the page can be undone |
 | **Scrolls together** | Both sides stay on the same part of the document |
 | **Export** | Markdown, a web page in a single file, PDF, or HTML to paste |
-| **Works offline** | One visit is enough. Diagrams need to have been drawn once |
+| **Works offline** | One visit is enough, except for kinds of diagrams you have not used yet |
 | **Private** | Nothing is uploaded. Text stays in the browser |
 
 <table>

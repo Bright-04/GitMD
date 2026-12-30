@@ -92,9 +92,22 @@ test('exports a page that needs no other file', async ({ app, browser, page }) =
 });
 
 test('works without a connection after one visit', async ({ app, context, page }) => {
-  await page.evaluate(() => navigator.serviceWorker.ready);
+  await expect(app.preview.locator('.diagram svg')).toBeVisible();
+  // Storing happens in the background, so wait until everything the page used is there.
+  await expect
+    .poll(() =>
+      page.evaluate(async () => {
+        const urls = performance.getEntriesByType('resource').map((entry) => entry.name);
+        const assets = urls.filter((url) => url.includes('/assets/'));
+        const stored = await Promise.all(assets.map((url) => caches.match(url)));
+        return assets.length > 0 && stored.every(Boolean);
+      }),
+    )
+    .toBe(true);
+
   await context.setOffline(true);
   await page.reload();
+  await expect(app.preview.locator('.diagram svg')).toBeVisible();
   await app.write('```js\nconst a = 1;\n```\n\n$x^2$');
   await expect(app.preview.locator('.pl-k').first()).toBeVisible();
   await expect(app.preview.locator('math')).toHaveCount(1);

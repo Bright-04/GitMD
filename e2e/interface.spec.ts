@@ -12,14 +12,16 @@ test('moves the divider with the mouse and the keyboard', async ({ app, page }) 
   await page.mouse.down();
   await page.mouse.move(box.x - 200, box.y + 200, { steps: 4 });
   await page.mouse.up();
-  expect(await width()).toBeLessThan(start - 150);
+  await expect.poll(width).toBeLessThan(start - 150);
 
+  const dragged = await width();
   await divider.press('ArrowRight');
+  await expect.poll(width).toBeGreaterThan(dragged);
   const kept = await width();
   await page.reload();
-  expect(await width()).toBe(kept);
+  await expect.poll(width).toBe(kept);
   await divider.press('Enter');
-  expect(await width()).toBe(start);
+  await expect.poll(width).toBe(start);
   await expect(app.editor).toBeVisible();
 });
 
